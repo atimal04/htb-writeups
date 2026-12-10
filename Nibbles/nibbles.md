@@ -1,4 +1,4 @@
-# Nibbles — HackTheBox
+# Nibbles - HackTheBox
 
 | Field | Detail |
 |---|---|
@@ -30,7 +30,7 @@ Nibbleblog 4.0.3 exposed on port 80. Weak credentials combined with CVE-2015-696
 sudo nmap -sC -sV 10.129.96.84
 ```
 
-Open ports: 22 (SSH), 80 (HTTP — Apache 2.4.18).
+Open ports: 22 (SSH), 80 (HTTP - Apache 2.4.18).
 
 ### Web Enumeration
 
@@ -53,9 +53,9 @@ Key findings: `/admin.php`, `/content/` (directory listing enabled), `/install.p
 
 `/nibbleblog/content/private/` publicly accessible. `users.xml` exposes username `admin`. Password `nibbles` grants access to `/nibbleblog/admin.php`.
 
-> Note: Nibbleblog blacklists IPs after failed login attempts — brute force not viable.
+> Note: Nibbleblog blacklists IPs after failed login attempts - brute force not viable.
 
-## Initial Access — CVE-2015-6967
+## Initial Access - CVE-2015-6967
 
 The My Image plugin does not validate file extensions, allowing arbitrary PHP upload.
 
@@ -77,7 +77,7 @@ sudo -l
 # (root) NOPASSWD: /home/nibbler/personal/stuff/monitor.sh
 ```
 
-The directory did not exist — created with arbitrary content:
+The directory did not exist - created with arbitrary content:
 
 ```bash
 mkdir -p /home/nibbler/personal/stuff
@@ -91,8 +91,8 @@ Root shell received.
 
 ## Recommendations
 
-- Update Nibbleblog — version 4.0.3 is obsolete (CVE from 2015)
+- Update Nibbleblog - version 4.0.3 is obsolete (CVE from 2015)
 - Disable directory listing on `/content/private/`
-- Use complex credentials — `nibbles` is trivially guessable
+- Use complex credentials - `nibbles` is trivially guessable
 - Never assign `NOPASSWD` on scripts writable by the same user
 - Block `users.xml` and config files from HTTP access

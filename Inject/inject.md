@@ -1,11 +1,11 @@
-# HTB — Inject
+# Inject - Hack The Box
 
-![HTB Badge](https://img.shields.io/badge/HackTheBox-Inject-green?style=flat-square&logo=hackthebox)
-![OS](https://img.shields.io/badge/OS-Linux-blue?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Easy-brightgreen?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Retired-lightgrey?style=flat-square)
 
-**IP:** `10.129.228.213` | **Date:** 19 June 2026 | **Author:** atimal04
+| Field | Detail |
+|---|---|
+| OS | Linux |
+| Difficulty | Easy |
+| Date | June 2026 |
 
 ---
 
@@ -17,7 +17,7 @@ Inject is an Easy Linux machine centred around a Spring Boot web application wit
 
 ## Key Techniques
 
-- CVE-2022-22963 — Spring Cloud Function SpEL RCE
+- CVE-2022-22963 - Spring Cloud Function SpEL RCE
 - Cleartext credential discovery in `.m2/settings.xml`
 - Ansible playbook injection via writable cron task directory
 - Python reverse shell stabilisation with `pty.spawn`
@@ -39,11 +39,11 @@ nmap -sCV -p- --min-rate 5000 10.129.228.213
 
 ### Web Application
 
-Browsing to `http://inject.htb:8080` reveals a web application with a file upload feature. The endpoint `/show_image?img=` is present and returns image files — a potential path traversal vector worth noting. More importantly, the endpoint `/functionRouter` is exposed, which is associated with **Spring Cloud Function**.
+Browsing to `http://inject.htb:8080` reveals a web application with a file upload feature. The endpoint `/show_image?img=` is present and returns image files - a potential path traversal vector worth noting. More importantly, the endpoint `/functionRouter` is exposed, which is associated with **Spring Cloud Function**.
 
 ---
 
-## Initial Access — CVE-2022-22963
+## Initial Access - CVE-2022-22963
 
 Spring Cloud Function versions before 3.1.7 / 3.2.3 are vulnerable to **SpEL injection** via the `spring.cloud.function.routing-expression` HTTP header. The expression is evaluated server-side without sanitisation, enabling arbitrary OS command execution.
 
@@ -79,7 +79,7 @@ Shell obtained as **frank** (`uid=1000`).
 
 ---
 
-## Lateral Movement — frank → phil
+## Lateral Movement - frank → phil
 
 Enumerating frank's home directory reveals a Maven settings file with cleartext credentials:
 
@@ -112,7 +112,7 @@ A stable Python reverse shell was established on port 4445 for persistence.
 
 ---
 
-## Privilege Escalation — phil → root
+## Privilege Escalation - phil → root
 
 ### Discovery
 
@@ -127,7 +127,7 @@ ls -la /opt/automation/tasks/
 
 # No immutable flag
 lsattr /opt/automation/tasks/playbook_1.yml
-# --------------e----- (only extents — not immutable)
+# --------------e----- (only extents - not immutable)
 ```
 
 phil is in the **staff** group, so he can write to `/opt/automation/tasks/`.
@@ -195,7 +195,7 @@ Ansible playbook injection → /opt/automation/tasks/shell.yml
 Root cron executes *.yml  →  Shell as root (port 4446)
        │
        ▼
-cat /root/root.txt  ✓
+cat /root/root.txt  OK
 ```
 
 ---
@@ -221,6 +221,6 @@ cat /root/root.txt  ✓
 
 ## References
 
-- [CVE-2022-22963 — NVD](https://nvd.nist.gov/vuln/detail/CVE-2022-22963)
+- [CVE-2022-22963 - NVD](https://nvd.nist.gov/vuln/detail/CVE-2022-22963)
 - [Spring Security Advisory](https://spring.io/security/cve-2022-22963)
 - [Ansible Playbook Privilege Escalation](https://exploit-notes.hdks.org/exploit/linux/privilege-escalation/ansible-playbook-privilege-escalation/)
