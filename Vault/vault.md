@@ -1,11 +1,11 @@
-# Vault — HackTheBox
+# Vault - HackTheBox
 
 | Field | Detail |
 |---|---|
 | OS | Linux (Ubuntu 16.04) |
 | Difficulty | Medium |
 | Date | 2026-03-27 |
-| Result | Root — GPG-encrypted flag decrypted |
+| Result | Root - GPG-encrypted flag decrypted |
 
 ## Summary
 
@@ -29,7 +29,7 @@ sudo nmap -sC -sV -p- --min-rate 5000 10.129.X.X
 # Ports: 22 (SSH), 80 (HTTP)
 ```
 
-Homepage reveals service name `Slowdaddy` and client name `Sparklays` — used as starting point for enumeration.
+Homepage reveals service name `Slowdaddy` and client name `Sparklays` - used as starting point for enumeration.
 
 ## Web Enumeration
 
@@ -37,7 +37,7 @@ Homepage reveals service name `Slowdaddy` and client name `Sparklays` — used a
 gobuster dir -u http://TARGET/sparklays -w common.txt -x php,html,txt
 ```
 
-Found: `/sparklays/design/changelogo.php` — unauthenticated file upload.
+Found: `/sparklays/design/changelogo.php` - unauthenticated file upload.
 
 ## PHP Upload Filter Bypass
 
@@ -111,7 +111,7 @@ gpg --decrypt /tmp/root.txt.gpg  # passphrase: itscominghome
 
 ## Lessons Learned
 
-- PHP upload filters must block `.php5`, `.phtml`, `.phar` — not only `.php`
+- PHP upload filters must block `.php5`, `.phtml`, `.phar` - not only `.php`
 - Never expose an interface that executes arbitrary `.ovpn` files
 - Source port firewall rules are bypassed trivially with ncat/socat relays
 - GPG-encrypted files are only as safe as their key storage location
